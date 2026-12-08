@@ -21,5 +21,3 @@ gcc -std=c90 -Wall -Wextra -pedantic coursework.c -o coursework.exe
 ```
 
 В репозитории также хранится приложенный файл `courseworkShlyamin631128.docx`.
-
-
