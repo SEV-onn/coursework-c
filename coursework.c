@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <ctype.h>
+#include <string.h>
 
 #define MAX_LINES 200      /* rows in text            */
 #define MAX_LINE  1024     /* chars in text +1    */
@@ -11,6 +12,7 @@ unsigned int word_end(const char *line, unsigned int start); /*returns size_t fi
 unsigned int find_max_word_length(const char *line);/*  */
 int write_replaced_line(const char *line, const char *repl, char *result, unsigned int maxlen); /*  */
 
+int new_gets(char *s, int lim);/*i/o   */
 
 int main(void)
 {
@@ -25,6 +27,8 @@ int main(void)
 }
 
 
+
+/*CORE*/
 /* Returns 1 if character is a separator otherwise - 0 */
 int is_separator(char ch)
 {
@@ -64,11 +68,12 @@ unsigned int find_max_word_length(const char *line)
 int write_replaced_line(const char *line, const char *repl, char *result, unsigned int maxlen)
 {
     unsigned int index, len,end;
-    unsigned int pos = 0;
+    unsigned int pos,ok;
     const char *r;
 
-    index =0;
-    int ok = 1;
+    index = 0;
+    ok = 1;
+    pos = 0;
 
     while (ok && line[index] != '\0') {
         if (is_separator(line[index])){
@@ -94,6 +99,32 @@ int write_replaced_line(const char *line, const char *repl, char *result, unsign
     }
     if (ok){
     result[pos] = '\0';
+    }
+    return ok;
+}
+
+/* I/O*/
+
+int new_gets(char *s, int lim)
+{
+    int c;
+    int i;
+
+    for (i = 0; ((c = getchar()) != '\n') && (c != EOF) && (i < lim - 1);
+         i++, s++)
+        *s = c;
+    *s = '\0';
+    return i;
+}
+
+/* Write a line with an optional newline. Return 1 on success, 0 on error. */
+int write_line(FILE *output, const char *line, int has_newline)
+{
+    int ok;
+
+    ok = (fputs(line, output)!=EOF);
+    if (ok && has_newline){
+        ok = (fputc('\n',output)!=EOF);
     }
     return ok;
 }
